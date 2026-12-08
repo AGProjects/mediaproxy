@@ -84,7 +84,7 @@ class X509NameValidator(crypto.X509Name):
 
     def __init__(self, dname):
         str.__init__(self)
-        pairs = [x.replace('\,', ',') for x in re.split(r'(?<!\\),\s*', dname)]
+        pairs = [x.replace(r'\,', ',') for x in re.split(r'(?<!\\),\s*', dname)]
         for pair in pairs:
             try:
                 name, value = pair.split(':', 1)

@@ -17,6 +17,9 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 
+// libiptc reads the chain name as a full xt_chainlabel (32 bytes)
+static const xt_chainlabel prerouting_chain = "PREROUTING";
+
 #ifndef Py_TYPE
     #define Py_TYPE(ob) (((PyObject*)(ob))->ob_type)
 #endif
@@ -121,8 +124,8 @@ remove_inhibitor_rules(struct ipt_entry *caller_inhibitor_entry, struct ipt_entr
         memset(matchmask, 255, IPTC_FULL_SIZE);
         // We release all rules to workaround stray rules that may remain in the
         // raw table after the application crashes without a chance to clean up.
-        while(iptc_delete_entry("PREROUTING", caller_inhibitor_entry, matchmask, ipt_handle));
-        while(iptc_delete_entry("PREROUTING", callee_inhibitor_entry, matchmask, ipt_handle));
+        while(iptc_delete_entry(prerouting_chain, caller_inhibitor_entry, matchmask, ipt_handle));
+        while(iptc_delete_entry(prerouting_chain, callee_inhibitor_entry, matchmask, ipt_handle));
         iptc_commit(ipt_handle);
         iptc_free(ipt_handle);
     }
@@ -250,13 +253,13 @@ ForwardingRule_init(ForwardingRule *self, PyObject *args, PyObject *kwds)
         return -1;
     }
 
-    if (!iptc_append_entry("PREROUTING", caller_inhibitor_entry, ipt_handle)) {
+    if (!iptc_append_entry(prerouting_chain, caller_inhibitor_entry, ipt_handle)) {
         iptc_free(ipt_handle);
         PyErr_SetString(Error, iptc_strerror(errno));
         return -1;
     }
 
-    if (!iptc_append_entry("PREROUTING", callee_inhibitor_entry, ipt_handle)) {
+    if (!iptc_append_entry(prerouting_chain, callee_inhibitor_entry, ipt_handle)) {
         iptc_free(ipt_handle);
         PyErr_SetString(Error, iptc_strerror(errno));
         return -1;

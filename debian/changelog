@@ -4,6 +4,7 @@ mediaproxy (4.1.3) unstable; urgency=medium
   * Fixed chain name overread in libiptc calls
   * Skip test step in package build
   * Added makedeb.sh script
+  * Fixed invalid escape sequence warning with Python 3.12+
 
  -- Adrian Georgescu <ag@ag-projects.com>  Tue, 08 Dec 2026 10:11:51 +0100
 
