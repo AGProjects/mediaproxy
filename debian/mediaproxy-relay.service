@@ -6,6 +6,9 @@ After=network.target nss-lookup.target thor-eventserver.service
 [Service]
 Type=simple
 Environment=PYTHONUNBUFFERED=yes
+# The relay manipulates the legacy iptables raw and nat tables through
+# libiptc, which, unlike the iptables command, does not load their modules
+ExecStartPre=-/sbin/modprobe -a iptable_raw iptable_nat nf_conntrack_netlink
 ExecStart=/usr/bin/media-relay --systemd
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-abnormal

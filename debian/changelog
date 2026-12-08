@@ -1,3 +1,9 @@
+mediaproxy (4.1.4) unstable; urgency=medium
+
+  * Load the iptables raw and nat modules before starting the relay
+
+ -- Adrian Georgescu <ag@ag-projects.com>  Tue, 08 Dec 2026 08:56:52 -0300
+
 mediaproxy (4.1.3) unstable; urgency=medium
 
   * Use setuptools instead of distutils (removed in Python 3.12)
