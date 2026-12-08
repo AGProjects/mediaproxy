@@ -8,7 +8,7 @@ override_dh_python3:
 
 override_dh_clean:
 	dh_clean
-	rm -rf build dist MANIFEST
+	rm -rf build dist MANIFEST *.egg-info
 
 override_dh_auto_install:
 	dh_auto_install

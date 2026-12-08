@@ -4,7 +4,7 @@ import re
 import sys
 import mediaproxy
 
-from distutils.core import setup, Extension
+from setuptools import setup, Extension
 
 # Get the title and description from README
 readme = open('README').read()
